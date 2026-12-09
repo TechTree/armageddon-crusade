@@ -290,6 +290,33 @@ img,video,canvas{display:block;max-width:100%;}
 .front .quote{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
   font-family:var(--f-flavor);font-style:italic;color:var(--ash);font-size:1.0rem;}
 
+/* muster band background — Armageddon surface survey, dimmed under forge-light */
+.band.forge{
+  background:var(--void);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.band.forge::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    /* ember glow rising from the muster floor */
+    radial-gradient(120% 70% at 50% 115%, rgba(255,106,43,.22) 0%, rgba(155,26,26,.14) 36%, rgba(7,5,9,0) 70%),
+    /* plate scanlines */
+    repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, rgba(0,0,0,0) 1px 4px),
+    /* edge vignette */
+    radial-gradient(120% 95% at 50% 50%, rgba(7,5,9,0) 30%, rgba(7,5,9,.92) 100%),
+    /* dark wash so the copy stays legible */
+    linear-gradient(180deg, rgba(7,5,9,.90) 0%, rgba(7,5,9,.74) 45%, rgba(7,5,9,.86) 100%),
+    url("assets/armageddon-surface.jpg") 68% 46% / cover no-repeat;
+  filter:saturate(.7);
+}
+/* hairline of forge-light along the top edge */
+.band.forge::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;pointer-events:none;z-index:0;
+  background:linear-gradient(90deg,transparent,rgba(255,106,43,.55) 35%,rgba(201,162,75,.6) 50%,rgba(255,106,43,.55) 65%,transparent);
+}
+.band.forge > .wrap{position:relative;z-index:1;}
 /* muster */
 .muster{max-width:780px;margin:0 auto;text-align:center;}
 .muster h2{font-family:var(--f-display);font-weight:900;text-transform:uppercase;letter-spacing:.08em;
@@ -568,7 +595,7 @@ footer{background:rgba(5,4,7,.95);border-top:1px solid var(--line);padding:56px 
 </section>
 
 <!-- ===== THE MUSTER ===== -->
-<section class="band iron" id="muster">
+<section class="band forge" id="muster">
   <div class="wrap">
     <div class="muster" data-reveal>
       <div class="dhead" style="margin-bottom:30px">
