@@ -405,6 +405,91 @@ img,video,canvas{display:block;max-width:100%;}
 }
 
 /* ============================================================
+   CHRONICLE — short story reader
+   ============================================================ */
+.band.chronicle{
+  background:
+    radial-gradient(70% 45% at 50% 0%, rgba(255,106,43,.13), transparent 70%),
+    linear-gradient(180deg,rgba(9,6,9,.94),rgba(14,9,10,.94) 55%,rgba(7,5,9,.94));
+  border-bottom:1px solid var(--line);}
+.story{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start;
+  max-width:1080px;margin:0 auto;}
+
+/* left rail: file card + chapter list */
+.story-rail{position:sticky;top:calc(var(--nav-h) + 22px);}
+.story-card{border:1px solid var(--line);background:rgba(8,6,11,.7);padding:20px;}
+.story-card .k{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ash);}
+.story-card h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;
+  font-size:1.45rem;line-height:1.15;color:var(--gold-bright);margin:6px 0 10px;}
+.story-card .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem;}
+.story-card dt{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.18em;color:var(--ash);align-self:center;}
+.story-card dd{margin:0;color:var(--parch);font-weight:600;}
+.chapters{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.chap{display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;padding:12px 16px;
+  background:rgba(8,6,11,.6);border:1px solid var(--line);border-left:3px solid transparent;
+  color:var(--ash);font-family:var(--f-ui);font-weight:600;font-size:.88rem;letter-spacing:.14em;
+  text-transform:uppercase;transition:.2s ease;}
+.chap b{font-family:var(--f-display);color:var(--gold);min-width:1.8em;}
+.chap:hover{color:var(--bone);border-color:var(--line-strong);transform:translateX(3px);}
+.chap[aria-current="true"]{color:var(--bone);border-left-color:var(--blood-bright);
+  background:linear-gradient(90deg,rgba(155,26,26,.32),rgba(8,6,11,.6));}
+.chap:focus-visible,.pg-btn:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px;}
+
+/* the page itself: scorched parchment */
+.page{position:relative;color:#2a2017;scroll-margin-top:calc(var(--nav-h) + 16px);
+  background:
+    radial-gradient(90px 70px at 100% 0%, rgba(70,30,8,.55), transparent 70%),
+    radial-gradient(150px 100px at 0% 100%, rgba(70,30,8,.45), transparent 70%),
+    radial-gradient(120% 100% at 50% 40%, #eadfc2 0%, #ddcda6 65%, #bfa675 100%);
+  box-shadow:inset 0 0 60px rgba(90,50,15,.35),0 40px 80px -30px rgba(0,0,0,.9),0 0 70px -30px rgba(255,106,43,.45);}
+.page-progress{height:4px;background:rgba(60,35,15,.18);}
+.page-progress i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(.333);
+  background:linear-gradient(90deg,var(--blood),var(--ember));transition:transform .45s ease;}
+.page-body{padding:46px clamp(22px,6vw,76px) 34px;}
+.chapter + .chapter{margin-top:56px;}
+.story.js .chapter{display:none;margin-top:0;}
+.story.js .chapter.on{display:block;animation:pageIn .55s ease both;}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.chapter header{text-align:center;margin-bottom:28px;}
+.chapter header span{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:#8c1c16;}
+.chapter h4{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+  font-size:clamp(1.25rem,3vw,1.7rem);margin:6px 0 0;color:#2a1a10;}
+.chapter header::after{content:"✠";display:block;margin-top:8px;color:#8c1c16;}
+.chapter p{font-family:var(--f-flavor);font-size:1.22rem;line-height:1.72;margin:0 0 1.05em;}
+.chapter header + p::first-letter{float:left;font-family:var(--f-display);font-weight:900;
+  font-size:3.9em;line-height:.88;padding:.04em .12em 0 0;color:#8c1c16;}
+.chapter blockquote{margin:30px 0;padding:14px 22px;border-top:1px solid rgba(90,45,20,.4);
+  border-bottom:1px solid rgba(90,45,20,.4);text-align:center;font-family:var(--f-flavor);
+  font-style:italic;font-size:1.14rem;color:#6d1a14;}
+.chapter blockquote cite{display:block;margin-top:6px;font-style:normal;font-family:var(--f-mono);
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#5c4a33;}
+.story-end{text-align:center;margin-top:30px;font-family:var(--f-mono);font-size:.7rem;
+  letter-spacing:.24em;color:#8c1c16;}
+.pager{display:none;justify-content:space-between;align-items:center;gap:12px;
+  padding:16px clamp(22px,6vw,76px) 24px;border-top:1px solid rgba(90,45,20,.3);}
+.story.js .pager{display:flex;}
+.pg-btn{font-family:var(--f-ui);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.84rem;
+  cursor:pointer;padding:10px 18px;background:#2a1a10;color:#f0e4c6;border:1px solid #2a1a10;transition:.2s;}
+.pg-btn:hover:not(:disabled){background:#8c1c16;border-color:#8c1c16;}
+.pg-btn:disabled{opacity:.28;cursor:default;}
+.pg-count{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.18em;color:#5c4a33;}
+
+@media (max-width:860px){
+  .story{grid-template-columns:minmax(0,1fr);}
+  .story-rail{position:static;}
+  .chapters{flex-direction:row;}
+  .chap{flex:1;flex-direction:column;gap:2px;text-align:center;justify-content:center;
+    padding:10px 6px;font-size:.68rem;letter-spacing:.08em;}
+  .chap:hover{transform:none;}
+}
+@media (max-width:760px){
+  .chronicle .wrap{padding:0 14px;}
+  .chapter p{font-size:1.12rem;}
+  .pg-btn{padding:9px 11px;font-size:.74rem;letter-spacing:.08em;}
+  .pg-count{font-size:.58rem;letter-spacing:.08em;}
+}
+
+/* ============================================================
    FOOTER
    ============================================================ */
 footer{background:rgba(5,4,7,.95);border-top:1px solid var(--line);padding:56px 0 40px;}
@@ -497,6 +582,7 @@ footer{background:rgba(5,4,7,.95);border-top:1px solid var(--line);padding:56px 
   <nav class="nav">
     <a href="#war">The War</a>
     <a href="#sector">The Sector</a>
+    <a href="#chronicle">The Story</a>
     <a href="#muster">The Muster</a>
   </nav>
 </header>
@@ -594,12 +680,92 @@ footer{background:rgba(5,4,7,.95);border-top:1px solid var(--line);padding:56px 
   </div>
 </section>
 
+<!-- ===== CHRONICLE / SHORT STORY ===== -->
+<section class="band chronicle" id="chronicle">
+  <div class="wrap">
+    <div class="dhead" data-reveal>
+      <div class="filetag">FILE <b>III</b> // RECOVERED TESTIMONY // HIVE DEATH MIRE</div>
+      <div class="sub">Tales from the Ash Wastes</div>
+      <h2>The Last Filter</h2>
+      <div class="bar"></div>
+      <p>A short story of the Armageddon crusade: one Steel Legion squad, one gate, and the long night the Speed Freeks came out of the dust.</p>
+    </div>
+
+    <div class="story" id="story" data-reveal>
+      <aside class="story-rail">
+        <div class="story-card framed">
+          <div class="k">Field journal of</div>
+          <h3>Trooper Ilsa Brandt</h3>
+          <dl class="meta">
+            <dt>REGIMENT</dt><dd>Armageddon Steel Legion</dd>
+            <dt>POSTING</dt><dd>West Gate, Death Mire</dd>
+            <dt>READ</dt><dd>About 4 minutes</dd>
+          </dl>
+        </div>
+        <nav class="chapters" aria-label="Story chapters">
+          <button class="chap" type="button" aria-current="true"><b>I</b> Dust on the Horizon</button>
+          <button class="chap" type="button"><b>II</b> The Gate</button>
+          <button class="chap" type="button"><b>III</b> Morning Count</button>
+        </nav>
+      </aside>
+
+      <article class="page" id="storyPage">
+        <div class="page-progress" aria-hidden="true"><i id="storyBar"></i></div>
+        <div class="page-body">
+
+          <div class="chapter on" tabindex="-1">
+            <header><span>Chapter One</span><h4>Dust on the Horizon</h4></header>
+            <p>Sergeant Okafor made us count our filters at dusk. He did it every night, walking the firestep with his hand out, as if we might be hiding spares from him. I had three. Pim had two and a half, which was his joke, because one was cracked.</p>
+            <p>“Count your filters before you count your dead,” Okafor said. “One of those numbers you can still change.” He gave Pim one of his own and moved on before anyone could thank him.</p>
+            <p>You learn people by their breathing out here. Under the respirators and the steel helmets we all look alike, greatcoats gone the same grey as the wastes. But Okafor breathed slow, with a catch at the top. Pim whistled. Old Ferro, who drove our Chimera and called her <em>Auntie</em>, sounded like he was complaining even in his sleep.</p>
+            <p>The lieutenant said the Orks had come down on the Plains of Anthrand, and that Anthrand was a long way off. Ferro asked how long a way is to something that only cares about going fast. The lieutenant found somewhere else to be.</p>
+            <p>An hour after dark, the horizon turned brown. A storm, I thought. The Season of Fire was close, and the wind does strange things before it. Then the storm grew headlights.</p>
+          </div>
+
+          <div class="chapter" tabindex="-1">
+            <header><span>Chapter Two</span><h4>The Gate</h4></header>
+            <p>You hear them before your lenses can pick them out. Engines with nothing to muffle them, hundreds of them, and over the engines the voices. One word, dragged out until it stopped being a word. <em>WAAAGH.</em></p>
+            <p>They did not stop to form up. They did not seem to know it could be done. Bikes came first, bouncing over the drifts, then trukks heaped with greenskins who fired into the sky for the joy of it. Our heavy bolters opened up and the front rank came apart, and the second rank drove straight through the pieces, cheering.</p>
+            <p>“They’re loud so you’ll think they’re everywhere,” said Okafor.</p>
+            <p>“Sarge, they <em>are</em> everywhere.”</p>
+            <p>“Then you can’t miss.”</p>
+            <p>The gate was the trouble. It had jammed a metre short of closed, ash in the runners, and a metre is plenty for a bike. Ferro did not ask anyone. I heard <em>Auntie</em> cough into life behind us and watched her reverse down the ramp, and he parked her in the gap as neatly as I ever saw him park anything. Then he climbed into the turret.</p>
+            <p>He held it for most of an hour. We could hear him on the vox, grumbling about the ammunition, the greenskins, the quality of the road. Somewhere past midnight he stopped in the middle of a sentence. We waited a long time for the rest of it.</p>
+            <blockquote>“A hive is ten million doors. Hold yours.”<cite>Munitorum broadsheet, pasted inside the West Gate</cite></blockquote>
+            <p>They came over her hull after that. We met them with bayonets and entrenching tools, because las-packs run out and Orks do not. Pim stood beside me. I know because I could hear him whistling.</p>
+          </div>
+
+          <div class="chapter" tabindex="-1">
+            <header><span>Chapter Three</span><h4>Morning Count</h4></header>
+            <p>The Orks left at sunrise. We had not beaten them. I want that written down. Something down the line caught their interest, some other wall, and they roared off after it like children after a parade.</p>
+            <p>A voxman said the Old Man himself was back on Armageddon, that Yarrick had been seen at the front. Another said he had been seen at three fronts. Okafor said good, we could use all three of him.</p>
+            <p>He was sitting against <em>Auntie’s</em> track when he said it, holding his side. His breathing still had the catch at the top. It had a new one at the bottom.</p>
+            <p>“Filters,” he said.</p>
+            <p>I thought he was wandering. Then I saw his hand was out.</p>
+            <p>So I walked the firestep. I made them show me. Corporal Anand had one. The new boy from the hab levies had none and had been too frightened to say, and I gave him my spare. Pim had two and a half.</p>
+            <p>When I came back to report, I did not need to lift the sergeant’s mask to know. I stood there and listened anyway, in case.</p>
+            <p>The lieutenant found me an hour later and asked who was in charge of this section. Down on the plains, the dust was turning brown again.</p>
+            <p>“Count your filters, sir,” I said, and held out my hand.</p>
+            <div class="story-end">++ TESTIMONY ENDS ++</div>
+          </div>
+
+        </div>
+        <div class="pager">
+          <button class="pg-btn" type="button" id="storyPrev">‹ Previous</button>
+          <span class="pg-count" id="storyCount" aria-live="polite">PART 1 OF 3</span>
+          <button class="pg-btn" type="button" id="storyNext">Next ›</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ===== THE MUSTER ===== -->
 <section class="band forge" id="muster">
   <div class="wrap">
     <div class="muster" data-reveal>
       <div class="dhead" style="margin-bottom:30px">
-        <div class="filetag">FILE <b>II</b> // DEPARTMENTO MUNITORUM // ENLISTMENT</div>
+        <div class="filetag">FILE <b>IV</b> // DEPARTMENTO MUNITORUM // ENLISTMENT</div>
         <div class="sub">Narrative Campaign</div>
       </div>
       <h2>The Crusade Musters</h2>
@@ -927,6 +1093,52 @@ footer{background:rgba(5,4,7,.95);border-top:1px solid var(--line);padding:56px 
   if(closeBtn) closeBtn.addEventListener('click', closePanel);
   if(backdrop) backdrop.addEventListener('click', closePanel);
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') closePanel(); });
+})();
+</script>
+
+<!-- ===== SHORT STORY READER ===== -->
+<script>
+(function(){
+  var story = document.getElementById('story');
+  if(!story) return;
+  var pages = story.querySelectorAll('.chapter');
+  var tabs  = story.querySelectorAll('.chap');
+  var prev  = document.getElementById('storyPrev');
+  var next  = document.getElementById('storyNext');
+  var count = document.getElementById('storyCount');
+  var bar   = document.getElementById('storyBar');
+  var page  = document.getElementById('storyPage');
+  var cur = 0;
+
+  function show(i){
+    cur = i;
+    pages.forEach(function(p,n){ p.classList.toggle('on', n===i); });
+    tabs.forEach(function(t,n){
+      if(n===i) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current');
+    });
+    prev.disabled = i===0;
+    next.disabled = i===pages.length-1;
+    count.textContent = 'PART '+(i+1)+' OF '+pages.length;
+    bar.style.transform = 'scaleX('+((i+1)/pages.length)+')';
+  }
+  /* after paging from the bottom, bring the top of the new chapter into view */
+  function turn(i){
+    show(i);
+    pages[i].focus({preventScroll:true});
+    page.scrollIntoView();
+  }
+
+  tabs.forEach(function(t,n){
+    t.addEventListener('click', function(){
+      show(n);
+      if(page.getBoundingClientRect().top < 0) page.scrollIntoView();
+    });
+  });
+  prev.addEventListener('click', function(){ if(cur>0) turn(cur-1); });
+  next.addEventListener('click', function(){ if(cur<pages.length-1) turn(cur+1); });
+
+  story.classList.add('js');
+  show(0);
 })();
 </script>
 
